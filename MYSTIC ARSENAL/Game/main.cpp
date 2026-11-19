@@ -42,7 +42,13 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
 	//Titleクラスのオブジェクト作成。
 	NewGO<Title>(0, "title");
 
-	
+	//ライトの変更						 番号		位置の割合				ライトの色
+	//g_renderingEngine->SetDirectionLight(0,Vector3(0.0f,-1.0f,0.0f),Vector3(0.2f,0.2f,1.0f));
+	/*void SetDirectionLight(int lightNo, Vector3 direction, Vector3 color)
+	{
+		m_sceneLight.SetDirectionLight(lightNo, direction, color);
+	}*/
+
 
 	//////////////////////////////////////
 	// 初期化を行うコードを書くのはここまで！！！
@@ -57,6 +63,8 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
 		K2Engine::GetInstance()->Execute();
 	}
 
+	
+
 	K2Engine::DeleteInstance();
 
 #ifdef _DEBUG
@@ -64,4 +72,5 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
 #endif // _DEBUG
 	return 0;
 }
+
 
