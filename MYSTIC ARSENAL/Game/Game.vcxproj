@@ -224,6 +224,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="BackGround.cpp" />
+    <ClCompile Include="DamageText.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyMagic.cpp" />
     <ClCompile Include="Game.cpp" />
@@ -245,6 +246,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BackGround.h" />
+    <ClInclude Include="DamageText.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyMagic.h" />
     <ClInclude Include="Game.h" />

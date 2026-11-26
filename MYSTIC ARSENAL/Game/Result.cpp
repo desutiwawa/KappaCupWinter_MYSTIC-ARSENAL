@@ -27,10 +27,10 @@ bool Result::Start()
 	m_scoreFont.SetPosition(-200.0f, 40.0f, 0.0f);
 	m_scoreFont.SetScale(1.5f);
 
-	swprintf_s(text, L"TOTAL  %d", score->GetTotalScore());
-	m_totalFont.SetText(text);
-	m_totalFont.SetPosition(-200.0f, -40.0f, 0.0f);
-	m_totalFont.SetScale(1.5f);
+	//swprintf_s(text, L"TOTAL  %d", score->GetTotalScore());
+	//m_totalFont.SetText(text);
+	//m_totalFont.SetPosition(-200.0f, -40.0f, 0.0f);
+	//m_totalFont.SetScale(1.5f);
 
 	m_pressFont.SetText(L"PRESS A");
 	m_pressFont.SetPosition(-110.0f, -300.0f, 0.0f);
@@ -115,7 +115,7 @@ void Result::Render(RenderContext& rc)
 		if (m_timer < m_fadeTime) return;
 		m_titleFont.Draw(rc);
 		m_scoreFont.Draw(rc);
-		m_totalFont.Draw(rc);
+		//m_totalFont.Draw(rc);
 		m_pressFont.Draw(rc);
 
 	}

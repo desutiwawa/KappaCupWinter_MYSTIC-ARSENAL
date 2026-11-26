@@ -19,7 +19,7 @@ private:
 	float m_pitch = 0.0f;
 	Quaternion m_rotation;
 	float m_cameraHeight = 150.0f;
-	float m_sensi = 2.0f;
+	float m_sensi = 1.5f;
 
 };
 

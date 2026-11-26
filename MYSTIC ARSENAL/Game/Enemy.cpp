@@ -4,6 +4,8 @@
 #include "EnemyMagic.h"
 #include "ScoreManager.h"
 #include "Game.h"
+#include "DamageText.h"
+
 
 bool Enemy::Start()
 {
@@ -101,6 +103,9 @@ void Enemy::Damage(int damage)
 
 	m_hp -= damage;
 
+	// ダメージ数字を頭の上に出す(敵が消えても数字は残る)
+	DamageText* text = NewGO<DamageText>(0, "damageText");
+	text->Init(m_position + Vector3(0.0f, 100.0f, 0.0f), damage, IsDead());
 	if (m_hp <= 0)
 	{
 		ScoreManager* score = FindGO<ScoreManager>("scoreManager");

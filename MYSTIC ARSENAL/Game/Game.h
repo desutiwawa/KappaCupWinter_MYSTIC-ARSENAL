@@ -18,6 +18,12 @@ enum EnSound
 
 };
 
+enum EnEffect
+{
+	effect_FireBall = 0,
+	effect_FireHit = 1,
+};
+
 class Game : public IGameObject
 {
 public:

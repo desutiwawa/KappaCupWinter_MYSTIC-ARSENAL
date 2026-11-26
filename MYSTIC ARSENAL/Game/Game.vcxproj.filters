@@ -23,6 +23,7 @@
     <ClCompile Include="ScoreManager.cpp" />
     <ClCompile Include="Result.cpp" />
     <ClCompile Include="Reticle.cpp" />
+    <ClCompile Include="DamageText.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -41,5 +42,6 @@
     <ClInclude Include="ScoreManager.h" />
     <ClInclude Include="Result.h" />
     <ClInclude Include="Reticle.h" />
+    <ClInclude Include="DamageText.h" />
   </ItemGroup>
 </Project>

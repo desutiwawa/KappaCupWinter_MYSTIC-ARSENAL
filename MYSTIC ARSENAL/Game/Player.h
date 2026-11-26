@@ -42,7 +42,7 @@ public:
 	Quaternion rotation;
 	SpriteRender m_hpFrame;   // HPバーの枠
 	SpriteRender m_hpBar;     // HPバー本体
-	int maxHp = 10;           // 最大HP(バーの長さの計算に使う)
+	int maxHp = 100;           // 最大HP(バーの長さの計算に使う)
 
 	FontRender mpFontRender;  // MPの文字
 	SpriteRender m_mpFrame;   // MPバーの枠
@@ -53,7 +53,7 @@ public:
 
 	void UpdateUI();
 
-	int hp = 10;
+	int hp = 100;
 	int mp = 100;
 	float invincibleTimer = 0.0f;
 	bool IsDead() const { return hp <= 0; }

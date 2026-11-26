@@ -37,13 +37,17 @@ Game::~Game()
 
 bool Game::Start()
 {
+	//効果音の登録
 	srand((unsigned int)time(nullptr));
 	g_soundEngine->ResistWaveFileBank(sound_Fire, "Assets/sound/fire_shot.wav");
 
 	g_soundEngine->ResistWaveFileBank(sound_BGM, "Assets/sound/bgm_battle.wav");
 
 	
+	//エフェクトの登録
+	EffectEngine::GetInstance()->ResistEffect(effect_FireBall, u"Assets/effect/FireBall_Loop.efk");
 
+	EffectEngine::GetInstance()->ResistEffect(effect_FireHit, u"Assets/effect/FireHit.efk");
 
 
 	backGround = NewGO<BackGround>(0, "backGround");

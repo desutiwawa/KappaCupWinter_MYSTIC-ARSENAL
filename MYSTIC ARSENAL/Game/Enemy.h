@@ -46,7 +46,7 @@ private:
 
 	Player* m_player = nullptr;
 
-	int m_hp = 3;
+	int m_hp = 30;
 
 	States m_state = state_Move;
 	float m_distance = 300.0f;
@@ -57,12 +57,14 @@ private:
 	float m_attackStopTime = 1.0f;
 	float m_stateTimer = 0.0f;
 	float m_cooldown = 1.5f;
-	int m_attackDamage = 1;
+	int m_attackDamage = 10;
 	bool m_isHit = false;
 	bool m_isShot = false;
 	int m_killScore = 100;
 	int m_totalBonusScore = 0;//クリア時にリザルトで追加するボーナススコアの合計
 	int m_addBonusScore = 50;//敵を倒すごとに加算するボーナススコア
+
+
 
 };
 
