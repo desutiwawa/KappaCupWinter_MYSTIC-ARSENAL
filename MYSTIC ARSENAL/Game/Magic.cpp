@@ -81,8 +81,9 @@ void Magic::Update()
 	QueryGOs<Enemy>("enemy", [&](Enemy* enemy)
 		{
 			if (enemy->IsDead()) return true;
-			Vector3 diff = enemy->GetPosition() - m_position;
-
+			//Vector3 diff = enemy->GetPosition() - m_position;
+			Vector3 center = enemy->GetBodyCenter();
+			Vector3 diff = center - m_position;
 			if (diff.Length() < enemy->GetBodyRadius())
 			{
 				m_isHit = true;
