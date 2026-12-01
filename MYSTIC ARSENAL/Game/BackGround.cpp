@@ -3,6 +3,8 @@
 
 bool BackGround::Start()
 {
+	//PhysicsWorld::GetInstance()->EnableDrawDebugWireFrame();
+
 	modelRender.Init("Assets/modelData/magicArena/magicArena.tkm");
 	modelRender.Update();
 	physicsStaticObject.CreateFromModel(modelRender.GetModel(), modelRender.GetModel().GetWorldMatrix());

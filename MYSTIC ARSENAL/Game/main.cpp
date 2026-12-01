@@ -48,7 +48,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
 	g_renderingEngine->DisableIBLTextureForAmbient();
 
 	//アンビエントライト(環境光)を設定
-	g_renderingEngine->SetAmbient(Vector3(0.01f, 0.01f, 0.01f));
+	g_renderingEngine->SetAmbient(Vector3(0.1f, 0.1f, 0.1f));
 
 	//	ライトの変更						 番号		位置の割合				ライトの色
 	g_renderingEngine->SetDirectionLight(0,Vector3(0.2f,-1.0f,0.4f),Vector3(0.2f,0.25f,0.4f));
