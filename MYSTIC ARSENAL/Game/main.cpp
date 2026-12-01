@@ -42,8 +42,16 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
 	//Titleクラスのオブジェクト作成。
 	NewGO<Title>(0, "title");
 
-	//ライトの変更						 番号		位置の割合				ライトの色
-	//g_renderingEngine->SetDirectionLight(0,Vector3(0.0f,-1.0f,0.0f),Vector3(0.2f,0.2f,1.0f));
+
+
+	//IBLの無効化
+	g_renderingEngine->DisableIBLTextureForAmbient();
+
+	//アンビエントライト(環境光)を設定
+	g_renderingEngine->SetAmbient(Vector3(0.01f, 0.01f, 0.01f));
+
+	//	ライトの変更						 番号		位置の割合				ライトの色
+	g_renderingEngine->SetDirectionLight(0,Vector3(0.2f,-1.0f,0.4f),Vector3(0.2f,0.25f,0.4f));
 	/*void SetDirectionLight(int lightNo, Vector3 direction, Vector3 color)
 	{
 		m_sceneLight.SetDirectionLight(lightNo, direction, color);
