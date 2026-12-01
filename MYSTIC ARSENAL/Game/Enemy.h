@@ -16,7 +16,16 @@ public:
 
 	};
 	
+	enum EnAnimationClip
+	{
+		enAnimClip_Idle,
+		enAnimClip_Walk,
+		enAnimClip_Attack,
+		enAnimClip_Death,
 
+		enAnimClip_Num
+	};
+	AnimationClip m_animationClips[enAnimClip_Num];
 	
 	bool Start();
 	void Update();
@@ -36,6 +45,7 @@ public:
 
 	void SetType(EnemyType type) { m_type = type; }
 
+	
 
 private:
 	void Chase();
@@ -85,7 +95,8 @@ private:
 	//魔法が当たる半径
 	float m_bodyRadius = 85.0f;
 
-
+	bool m_isDying = false;
+	float m_deadTimer = 0.0f;
 
 
 };

@@ -13,7 +13,12 @@ bool Enemy::Start()
 	{
 	case enemyType_lange:
 
-		m_modelRender.Init("Aaaets/modelData/enemy1.tlm");
+		m_animationClips[enAnimClip_Idle].Load("Assets/animData/enemy1_idle.tka");
+		m_animationClips[enAnimClip_Idle].SetLoopFlag(true);
+		m_animationClips[enAnimClip_Death].Load("Assets/animData/enemy1_death.tka");
+		m_animationClips[enAnimClip_Death].SetLoopFlag(false);
+
+		m_modelRender.Init("Aaaets/modelData/enemy1.tlm",m_animationClips,enAnimClip_Num);
 		m_modelRender.SetScale(1.5f, 1.5f, 1.5f);
 		m_characterController.Init(25.0f, 125.0f, m_position);
 		m_bodyCenterHeight = 80.0f;
@@ -24,9 +29,9 @@ bool Enemy::Start()
 
 		m_modelRender.Init("Assets/modelData/Enemy2/WraithKnight.tkm");
 		m_characterController.Init(45.0f, 130.0f, m_position);
-		m_modelRender.SetScale(1.5f, 1.5f, 1.5f);
-		m_bodyCenterHeight = 110.0f;
-		m_bodyRadius = 85.0f;
+		m_modelRender.SetScale(1.3f, 1.3f, 1.3f);
+		m_bodyCenterHeight = 50.0f;
+		m_bodyRadius = 150.0f;
 		break;
 	}
 
