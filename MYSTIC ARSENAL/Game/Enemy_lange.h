@@ -1,5 +1,7 @@
 #pragma once
-class Enemy_merre
+#include "Enemy.h"
+class Enemy_lange : public Enemy 
 {
+
 };
 

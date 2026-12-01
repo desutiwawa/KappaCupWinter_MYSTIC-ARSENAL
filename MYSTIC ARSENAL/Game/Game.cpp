@@ -137,6 +137,7 @@ void Game::SpawnEnemy()
 
 		Enemy* enemy = NewGO<Enemy>(0, "enemy");
 		enemy->SetPosition(pos);
+		enemy->SetType(Enemy::enemyType_merre);
 		return;
 	}
 	// 10回とも見つからなければ今回は出さない(3秒後にまた試す)
