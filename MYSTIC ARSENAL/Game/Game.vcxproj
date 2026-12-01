@@ -227,6 +227,7 @@
     <ClCompile Include="DamageText.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyMagic.cpp" />
+    <ClCompile Include="Enemy_merre.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="Result.cpp" />
     <ClCompile Include="Reticle.cpp" />
@@ -249,6 +250,7 @@
     <ClInclude Include="DamageText.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyMagic.h" />
+    <ClInclude Include="Enemy_merre.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="Result.h" />
     <ClInclude Include="Reticle.h" />

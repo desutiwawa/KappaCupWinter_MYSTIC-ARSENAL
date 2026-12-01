@@ -8,6 +8,16 @@ class Enemy : public IGameObject
 public:
 	Enemy() {}
 	~Enemy() {}
+	
+	enum EnemyType
+	{
+		enemyType_lange,
+		enemyType_merre,
+
+	};
+	
+
+	
 	bool Start();
 	void Update();
 	void Render(RenderContext& rc);
@@ -20,6 +30,12 @@ public:
 
 	bool IsDead() const{ return m_hp <= 0; }
 
+	//魔法の当たり判定に使う体の中心
+	Vector3 GetBodyCenter() const { return m_position + Vector3(0.0f, m_bodyCenterHeight, 0.0f); }
+	float GetBodyRadius() const { return m_bodyRadius; }
+
+	void SetType(EnemyType type) { m_type = type; }
+
 
 private:
 	void Chase();
@@ -30,6 +46,7 @@ private:
 	void Turn();
 	void CheckHit();
 	Vector3 GetToPlayerXZ() const;
+	EnemyType m_type = enemyType_merre;
 
 	enum States
 	{
@@ -63,6 +80,11 @@ private:
 	int m_killScore = 100;
 	int m_totalBonusScore = 0;//クリア時にリザルトで追加するボーナススコアの合計
 	int m_addBonusScore = 50;//敵を倒すごとに加算するボーナススコア
+	//足元から体の中心まで
+	float m_bodyCenterHeight = 110.0f;
+	//魔法が当たる半径
+	float m_bodyRadius = 85.0f;
+
 
 
 

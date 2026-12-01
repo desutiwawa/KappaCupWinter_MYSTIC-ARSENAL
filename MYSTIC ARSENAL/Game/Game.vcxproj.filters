@@ -24,6 +24,7 @@
     <ClCompile Include="Result.cpp" />
     <ClCompile Include="Reticle.cpp" />
     <ClCompile Include="DamageText.cpp" />
+    <ClCompile Include="Enemy_merre.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -43,5 +44,6 @@
     <ClInclude Include="Result.h" />
     <ClInclude Include="Reticle.h" />
     <ClInclude Include="DamageText.h" />
+    <ClInclude Include="Enemy_merre.h" />
   </ItemGroup>
 </Project>

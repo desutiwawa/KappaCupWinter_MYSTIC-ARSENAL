@@ -9,8 +9,8 @@
 
 bool Enemy::Start()
 {
-	m_modelRender.Init("Assets/modelData/enemy1.tkm");
-	m_characterController.Init(25.0f, 75.0f, m_position);
+	m_modelRender.Init("Assets/modelData/Enemy2/WraithKnight.tkm");
+	m_characterController.Init(45.0f, 130.0f, m_position);
 	m_modelRender.SetScale(1.5f, 1.5f, 1.5f);
 	m_modelRender.SetPosition(m_position);
 	m_player = FindGO<Player>("player");

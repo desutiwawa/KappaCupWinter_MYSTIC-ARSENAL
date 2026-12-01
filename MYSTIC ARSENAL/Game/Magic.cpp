@@ -82,9 +82,8 @@ void Magic::Update()
 		{
 			if (enemy->IsDead()) return true;
 			Vector3 diff = enemy->GetPosition() - m_position;
-			diff.y += 50.0f;
 
-			if (diff.Length() < 70.0f)
+			if (diff.Length() < enemy->GetBodyRadius())
 			{
 				m_isHit = true;
 
@@ -150,8 +149,7 @@ void Magic::Explode()
 		{
 			if (enemy->IsDead()) return true;
 
-			Vector3 center = enemy->GetPosition();
-			center.y += 50.0f;                       // 敵の体の中心
+			Vector3 center = enemy->GetBodyCenter();
 			Vector3 diff = center - m_position;
 
 			if (diff.Length() <= m_explodeRadius) {
