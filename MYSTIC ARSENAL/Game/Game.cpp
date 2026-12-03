@@ -5,6 +5,7 @@
 #include "MainCamera.h"
 #include "BackGround.h"
 #include "Enemy.h"
+#include "Enemy_lange.h"
 #include "TimeLimit.h"
 #include "ScoreManager.h"
 #include "Magic.h"
@@ -135,9 +136,10 @@ void Game::SpawnEnemy()
 
 		if (!IsSpawnablePosition(pos)) continue;
 
+		
 		Enemy* enemy = NewGO<Enemy>(0, "enemy");
 		enemy->SetPosition(pos);
-		enemy->SetType(Enemy::enemyType_merre);
+		//enemy->SetType(Enemy::enemyType_merre);
 		return;
 	}
 	// 10回とも見つからなければ今回は出さない(3秒後にまた試す)

@@ -9,12 +9,12 @@ public:
 	Enemy() {}
 	~Enemy() {}
 	
-	enum EnemyType
+	/*enum EnemyType
 	{
 		enemyType_lange,
 		enemyType_merre,
 
-	};
+	};*/
 	
 	enum EnAnimationClip
 	{
@@ -25,9 +25,9 @@ public:
 
 		enAnimClip_Num
 	};
-	AnimationClip m_animationClips[enAnimClip_Num];
 	
-	bool Start();
+	
+	bool Start()override;
 	void Update();
 	void Render(RenderContext& rc);
 
@@ -43,11 +43,13 @@ public:
 	Vector3 GetBodyCenter() const { return m_position + Vector3(0.0f, m_bodyCenterHeight, 0.0f); }
 	float GetBodyRadius() const { return m_bodyRadius; }
 
-	void SetType(EnemyType type) { m_type = type; }
+	//void SetType(EnemyType type) { m_type = type; }
 
 	
 
-private:
+protected:
+	virtual void InitModel();
+
 	void Chase();
 	void Gravity();
 	void Attack();
@@ -56,7 +58,7 @@ private:
 	void Turn();
 	void CheckHit();
 	Vector3 GetToPlayerXZ() const;
-	EnemyType m_type = enemyType_merre;
+	//EnemyType m_type = enemyType_merre;
 
 	enum States
 	{
@@ -67,6 +69,7 @@ private:
 
 	ModelRender m_modelRender;
 	CharacterController m_characterController;
+	AnimationClip m_animationClips[enAnimClip_Num];
 	Vector3 m_position;
 	Vector3 m_moveSpeed;
 	Quaternion m_rotation;

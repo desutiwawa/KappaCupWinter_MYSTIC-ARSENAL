@@ -9,32 +9,8 @@
 
 bool Enemy::Start()
 {
-	switch (m_type)
-	{
-	case enemyType_lange:
-
-		m_animationClips[enAnimClip_Idle].Load("Assets/animData/enemy1_idle.tka");
-		m_animationClips[enAnimClip_Idle].SetLoopFlag(true);
-		m_animationClips[enAnimClip_Death].Load("Assets/animData/enemy1_death.tka");
-		m_animationClips[enAnimClip_Death].SetLoopFlag(false);
-
-		m_modelRender.Init("Aaaets/modelData/enemy1.tlm",m_animationClips,enAnimClip_Num);
-		m_modelRender.SetScale(1.5f, 1.5f, 1.5f);
-		m_characterController.Init(25.0f, 125.0f, m_position);
-		m_bodyCenterHeight = 80.0f;
-		m_bodyRadius = 70.0f;
-		break;
 	
-	case enemyType_merre:
-
-		m_modelRender.Init("Assets/modelData/Enemy2/WraithKnight.tkm");
-		m_characterController.Init(45.0f, 130.0f, m_position);
-		m_modelRender.SetScale(1.3f, 1.3f, 1.3f);
-		m_bodyCenterHeight = 50.0f;
-		m_bodyRadius = 150.0f;
-		break;
-	}
-
+	InitModel();
 	m_modelRender.SetPosition(m_position);
 	m_player = FindGO<Player>("player");
 	return true;
@@ -45,6 +21,20 @@ void Enemy::Update()
 	Game* game = FindGO<Game>("game");
 	if (game != nullptr && game->IsTimeStopped()) return;
 	if (m_player == nullptr) return;
+
+	if (m_isDying)
+	{
+		m_modelRender.Update();
+		if (!m_modelRender.IsPlayingAnimation())
+		{
+			m_deadTimer += g_gameTime->GetFrameDeltaTime();
+			if (m_deadTimer >= 0.3f)
+			{
+				DeleteGO(this);
+			}
+		}
+		return;
+	}
 
 	m_moveSpeed.x = 0.0f;
 	m_moveSpeed.z = 0.0f;
@@ -60,8 +50,28 @@ void Enemy::Update()
 	m_modelRender.SetPosition(m_position);
 	m_modelRender.SetRotation(m_rotation);
 	m_modelRender.Update();
+	
+
 
 }
+
+
+void Enemy::InitModel()
+{
+	m_animationClips[enAnimClip_Idle].Load("Assets/animData/enemy2_idle.tka");
+	m_animationClips[enAnimClip_Idle].SetLoopFlag(true);
+	m_animationClips[enAnimClip_Death].Load("Assets/animData/enemy2_death.tka");
+	m_animationClips[enAnimClip_Death].SetLoopFlag(false);
+
+	m_modelRender.Init("Assets/modelData/Enemy2/WraithKnight.tkm", m_animationClips, enAnimClip_Num);
+	m_characterController.Init(45.0f, 130.0f, m_position);
+	m_modelRender.SetScale(1.3f, 1.3f, 1.3f);
+	m_bodyCenterHeight = 50.0f;
+	m_bodyRadius = 150.0f;
+
+}
+
+
 
 Vector3 Enemy::GetToPlayerXZ()const
 {
@@ -140,7 +150,9 @@ void Enemy::Damage(int damage)
 
 		}
 
-		DeleteGO(this);
+		m_isDying = true;
+		m_modelRender.PlayAnimation(enAnimClip_Death, 0.05f);
+		
 	}
 }
 
