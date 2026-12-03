@@ -1,8 +1,9 @@
 #pragma once
-#include "Magic.h"
 
 
-class EnemyMagic:public Magic
+class Player;
+
+class EnemyMagic:public IGameObject
 {
 public:
 
